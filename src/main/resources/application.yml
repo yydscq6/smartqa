@@ -1,0 +1,69 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: smartqa
+
+  # ==================== MySQL ====================
+  datasource:
+    url: jdbc:mysql://localhost:3306/smartqa?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 2603861
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ==================== Redis ====================
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 10000ms
+
+  # ==================== AI Model (MiMo v2.5 Pro) ====================
+  ai:
+    openai:
+      api-key: tp-czlqvr616iurfuk3ok64hua60fxp5p8r1ujbtbisfy9bucm2
+      base-url: https://token-plan-cn.xiaomimimo.com/v1
+      chat:
+        options:
+          model: MiMo-v2.5-pro
+          temperature: 0.7
+          max-tokens: 4096
+
+# ==================== SmartQA Custom Config ====================
+smartqa:
+  ai:
+    max-history-messages: 20
+    system-prompt: "You are SmartQA, a helpful and knowledgeable AI assistant. Answer questions concisely and accurately. Support Chinese and English."
+    fallback-models: "mimo-v2.5-pro,deepseek-chat"
+
+# ==================== MyBatis-Plus ====================
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ==================== Sa-Token ====================
+sa-token:
+  token-name: Authorization
+  timeout: 7200
+  active-timeout: 1800
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+
+# ==================== Logging ====================
+logging:
+  level:
+    com.smartqa: debug
+    org.springframework.ai: debug

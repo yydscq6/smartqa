@@ -1,0 +1,305 @@
+// Theme variables
+:root {
+  // Light theme (default)
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f7fa;
+  --bg-tertiary: #e6e8eb;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --border-color: #e6e6e6;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+}
+
+// Dark theme
+[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #404040;
+  --text-primary: #e6e6e6;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #808080;
+  --border-color: #404040;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --primary-color: #64b5f6;
+  --success-color: #81c784;
+  --warning-color: #ffb74d;
+  --danger-color: #e57373;
+  --info-color: #90a4ae;
+}
+
+// Theme mixin
+@mixin theme-aware($property, $light-value, $dark-value) {
+  #{$property}: $light-value;
+  
+  [data-theme="dark"] & {
+    #{$property}: $dark-value;
+  }
+}
+
+// Dark mode styles
+[data-theme="dark"] {
+  // Global
+  body {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+  
+  // Element Plus overrides
+  .el-card {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+  }
+  
+  .el-dialog {
+    background-color: var(--bg-primary);
+  }
+  
+  .el-table {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    
+    th.el-table__cell {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+    
+    td.el-table__cell {
+      border-bottom-color: var(--border-color);
+    }
+    
+    tr:hover > td.el-table__cell {
+      background-color: var(--bg-tertiary);
+    }
+  }
+  
+  .el-input__wrapper {
+    background-color: var(--bg-secondary);
+    box-shadow: 0 0 0 1px var(--border-color) inset;
+    
+    .el-input__inner {
+      color: var(--text-primary);
+    }
+  }
+  
+  .el-textarea__inner {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+  
+  .el-select .el-input__wrapper {
+    background-color: var(--bg-secondary);
+  }
+  
+  .el-menu {
+    background-color: var(--bg-primary);
+    border-right-color: var(--border-color);
+  }
+  
+  .el-menu-item {
+    color: var(--text-secondary);
+    
+    &:hover, &.is-active {
+      background-color: var(--bg-tertiary);
+      color: var(--primary-color);
+    }
+  }
+  
+  .el-tabs__item {
+    color: var(--text-secondary);
+    
+    &.is-active {
+      color: var(--primary-color);
+    }
+  }
+  
+  .el-form-item__label {
+    color: var(--text-primary);
+  }
+  
+  .el-dropdown-menu {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+  }
+  
+  .el-dropdown-menu__item {
+    color: var(--text-primary);
+    
+    &:hover {
+      background-color: var(--bg-tertiary);
+    }
+  }
+  
+  // Sidebar
+  .sidebar {
+    background: #1e1e1e;
+    
+    .logo {
+      border-bottom-color: #333;
+    }
+    
+    .el-menu-item {
+      &:hover, &.is-active {
+        background: #2d2d2d;
+      }
+    }
+    
+    .sidebar-footer {
+      border-top-color: #333;
+    }
+  }
+  
+  // Header
+  .header {
+    background: var(--bg-primary);
+    border-bottom-color: var(--border-color);
+    
+    h2 {
+      color: var(--text-primary);
+    }
+    
+    .username {
+      color: var(--text-primary);
+    }
+  }
+  
+  // Main content
+  .main-content {
+    background: var(--bg-secondary);
+  }
+  
+  // Chat specific
+  .conversation-sidebar {
+    background: var(--bg-secondary);
+    border-right-color: var(--border-color);
+    
+    .sidebar-header {
+      border-bottom-color: var(--border-color);
+    }
+  }
+  
+  .conversation-item {
+    &:hover {
+      background: var(--bg-tertiary);
+    }
+    
+    &.active {
+      background: rgba(64, 158, 255, 0.2);
+    }
+  }
+  
+  .chat-header {
+    border-bottom-color: var(--border-color);
+    
+    h3 {
+      color: var(--text-primary);
+    }
+  }
+  
+  .message-item {
+    &.assistant .message-content {
+      background: var(--bg-tertiary);
+    }
+    
+    &.user .message-content {
+      background: rgba(64, 158, 255, 0.2);
+    }
+  }
+  
+  .message-header {
+    .role-name {
+      color: var(--text-primary);
+    }
+    
+    .message-time {
+      color: var(--text-tertiary);
+    }
+  }
+  
+  .message-text {
+    color: var(--text-primary);
+    
+    pre {
+      background: #0d0d0d;
+    }
+  }
+  
+  .input-area {
+    border-top-color: var(--border-color);
+    background: var(--bg-primary);
+  }
+  
+  // Knowledge base
+  .kb-description {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+  }
+  
+  .rag-section {
+    background: var(--bg-primary);
+    
+    h3, h4 {
+      color: var(--text-primary);
+    }
+  }
+  
+  .rag-item {
+    background: var(--bg-tertiary);
+    border-left-color: var(--primary-color);
+  }
+  
+  .rag-content {
+    color: var(--text-primary);
+  }
+  
+  // Templates
+  .template-preview {
+    background: var(--bg-tertiary);
+    
+    pre {
+      color: var(--text-primary);
+    }
+  }
+  
+  .template-preview-full pre {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+  
+  // Settings
+  .model-card {
+    background: var(--bg-primary);
+  }
+  
+  .detail-item {
+    .label {
+      color: var(--text-tertiary);
+    }
+    
+    .value {
+      color: var(--text-primary);
+    }
+  }
+  
+  // Empty state
+  .el-empty {
+    .el-empty__description p {
+      color: var(--text-tertiary);
+    }
+  }
+  
+  // Tag
+  .el-tag {
+    &.el-tag--info {
+      background-color: var(--bg-tertiary);
+      border-color: var(--border-color);
+      color: var(--text-secondary);
+    }
+  }
+}

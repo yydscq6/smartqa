@@ -1,0 +1,161 @@
+// Responsive breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
+// Mobile first approach
+// Small devices (phones)
+@media (max-width: #{$breakpoint-md - 1}) {
+  // Hide sidebar on mobile
+  .main-layout {
+    .sidebar {
+      position: fixed;
+      z-index: 1000;
+      height: 100vh;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      
+      &.is-open {
+        transform: translateX(0);
+      }
+    }
+  }
+  
+  // Mobile header
+  .header {
+    .header-left {
+      .menu-toggle {
+        display: block;
+      }
+    }
+  }
+  
+  // Chat responsive
+  .chat-container {
+    flex-direction: column;
+    
+    .conversation-sidebar {
+      width: 100% !important;
+      height: auto;
+      max-height: 300px;
+      border-right: none;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .chat-main {
+      height: calc(100vh - 300px);
+    }
+  }
+  
+  // Knowledge base responsive
+  .kb-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  // Template grid responsive
+  .template-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  // Settings responsive
+  .settings-container {
+    .el-tabs {
+      .el-tabs__header {
+        .el-tabs__nav-wrap {
+          &::after {
+            height: 1px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Medium devices (tablets)
+@media (min-width: #{$breakpoint-md}) and (max-width: #{$breakpoint-lg - 1}) {
+  .kb-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .template-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Large devices (desktops)
+@media (min-width: #{$breakpoint-lg}) {
+  .kb-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .template-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Extra large devices (large desktops)
+@media (min-width: #{$breakpoint-xl}) {
+  .kb-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .template-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// Utility classes for responsive
+.hidden-sm-and-down {
+  @media (max-width: #{$breakpoint-md - 1}) {
+    display: none !important;
+  }
+}
+
+.hidden-md-and-down {
+  @media (max-width: #{$breakpoint-lg - 1}) {
+    display: none !important;
+  }
+}
+
+.hidden-lg-and-down {
+  @media (max-width: #{$breakpoint-xl - 1}) {
+    display: none !important;
+  }
+}
+
+.hidden-sm-and-up {
+  @media (min-width: #{$breakpoint-md}) {
+    display: none !important;
+  }
+}
+
+.hidden-md-and-up {
+  @media (min-width: #{$breakpoint-lg}) {
+    display: none !important;
+  }
+}
+
+// Touch-friendly styles for mobile
+@media (hover: none) and (pointer: coarse) {
+  // Increase touch targets
+  .el-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .el-menu-item {
+    height: 48px;
+    line-height: 48px;
+  }
+  
+  .conversation-item {
+    padding: 14px 12px;
+  }
+  
+  .template-card {
+    .el-card__body {
+      padding: 16px;
+    }
+  }
+}
